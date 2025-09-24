@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oftalmovisión | Clínica de Ojos en Trujillo, Perú</title>
+  <meta name="description" content="Oftalmovisión: clínica de ojos en Trujillo, Perú. Consultas oftalmológicas, cirugías de catarata y refractiva, diagnóstico avanzado, óptica y emergencias visuales. Agenda tu cita.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0f9da3;     /* teal principal */
+      --primary-600:#0b7f84;
+      --primary-100:#e6f6f7;
+      --ink:#0f172a;         /* gris-azul oscuro */
+      --muted:#475569;
+      --bg:#fbfdfe;
+      --card:#ffffff;
+      --ring: rgba(15,157,163,.25);
+      --ok:#16a34a; --warn:#eab308; --err:#ef4444;
+      --shadow: 0 10px 25px rgba(15,157,163,.15);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--primary);text-decoration:none}
+    img{max-width:100%;height:auto}
+    .container{width:min(1100px,92%);margin-inline:auto}
+
+    /* Header */
+    header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eef2f7;z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      object-fit:cover;
+      /* Elimina el background y box-shadow */
+    }
+    .brand h1{font-size:1.05rem;letter-spacing:.2px;margin:0}
+    .badge{display:inline-block;background:var(--primary-100);color:var(--primary-600);padding:2px 8px;border-radius:999px;font-size:.75rem}
+
+    .nav-cta{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      appearance:none;border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;
+      transition:.2s transform, .2s box-shadow, .2s background;
+    }
+    .btn.primary{background:var(--primary);color:white;box-shadow:var(--shadow)}
+    .btn.primary:hover{transform:translateY(-1px);background:#0da8ae}
+    .btn.outline{background:#fff;border:1px solid #e2e8f0;color:var(--ink)}
+    .btn.whatsapp{background:#25D366;color:#003d18}
+    .btn.small{padding:8px 12px;font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:48px 0;align-items:center}
+    .hero h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;margin:.2rem 0}
+    .hero p{color:var(--muted);font-size:1.05rem}
+    .pill{display:inline-flex;gap:8px;align-items:center;background:#f1fbfb;border:1px solid #d9f1f2;color:#0b7f84;border-radius:999px;padding:6px 10px;font-weight:700;font-size:.85rem}
+    .hero-card{
+      background:linear-gradient(165deg,#ffffff 0%,#f7fdfd 100%);
+      border:1px solid #e6f3f4;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)
+    }
+    .hero-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .hero-list .it{background:#fff;border:1px solid #eef3f6;border-radius:12px;padding:10px;font-size:.9rem}
+    .hero-form{display:grid;gap:10px;margin-top:8px}
+    .input{border:1px solid #e5e7eb;border-radius:12px;padding:12px;font:inherit}
+    .input:focus{outline:none;box-shadow:0 0 0 4px var(--ring);border-color:#c8ecee}
+
+    /* Sections */
+    section{padding:48px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid #eef2f7;border-radius:var(--radius);padding:18px}
+    .card h3{margin:0 0 .25rem 0;font-size:1.15rem}
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+
+    /* Services icons (simple emojis as placeholders) */
+    .svc{display:flex;gap:12px}
+    .svc .ico{font-size:1.4rem}
+    ul.clean{margin:0;padding-left:18px}
+    ul.clean li{margin:.4rem 0}
+
+    /* Accordion FAQ */
+    details{background:#fff;border:1px solid #e7eef3;border-radius:12px;padding:12px}
+    details+details{margin-top:10px}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Map */
+    .map{border:0;width:100%;height:360px;border-radius:16px}
+
+    /* Footer */
+    footer{background:#062b2c;color:#c7f3f5;margin-top:30px}
+    .ft{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding:28px 0}
+    footer a{color:#a6f0f2}
+
+    /* Floating WhatsApp */
+    .fab{position:fixed;right:18px;bottom:18px;z-index:50}
+    .fab a{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:#25D366;color:#013d16;font-weight:800;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+    .fab small{opacity:.9}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .grid-3{grid-template-columns:1fr}
+      .ft{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <!-- Cambia este div por la imagen -->
+      <img class="logo" src="images/oftalmovisión logo.png" alt="Oftalmovisión logo" />
+      <div>
+        <h1>Oftalmovisión</h1>
+        <span class="badge">Profesionales al cuidado de tus ojos</span>
+      </div>
+    </div>
+    <div class="nav-cta">
+      <a class="btn outline small" href="#servicios">Servicios</a>
+      <a class="btn outline small" href="#contacto">Contacto</a>
+      <a class="btn primary small" href="#agendar">Agendar cita</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero container" id="inicio">
+    <div>
+      <span class="pill">Clínica de Ojos · Trujillo, Perú</span>
+      <h2>Atención oftalmológica integral con <span style="color:var(--primary)">tecnología de punta</span></h2>
+      <p>Consultas, diagnóstico por imágenes (OCT, campo visual, retinografía), cirugía de catarata y refractiva, pterigión, glaucoma, óptica y emergencias visuales — todo en un solo lugar.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn primary" href="#agendar">Agenda tu cita</a>
+        <a class="btn outline" href="#mapa">¿Cómo llegar?</a>
+        <a class="btn whatsapp" target="_blank" href="https://wa.me/51986986745" rel="noopener">WhatsApp 986 986 745</a>
+      </div>
+      <div class="hero-list">
+        <div class="it">🗓️ L–S 9:00–19:00 (previa cita)</div>
+        <div class="it">📍 Av. América Nte. 2120 – Urb. Primavera</div>
+        <div class="it">📍 Av. Venezuela 155 – Urb. El Recreo</div>
+        <div class="it">☎️ (044) 224444</div>
+      </div>
+    </div>
+
+    <div class="hero-card" id="agendar">
+      <h3 style="margin:0 0 .4rem 0">Reserva en línea</h3>
+      <p class="muted" style="margin-top:0">Déjanos tus datos y te contactamos para confirmar tu cita.</p>
+      <form class="hero-form" onsubmit="event.preventDefault(); alert('¡Gracias! Te contactaremos pronto por WhatsApp o teléfono.');">
+        <input class="input" type="text" placeholder="Nombre y apellidos" required>
+        <input class="input" type="tel" placeholder="WhatsApp o teléfono" required>
+        <input class="input" type="email" placeholder="Correo (opcional)">
+        <select class="input" required>
+          <option value="" disabled selected>Motivo de la consulta</option>
+          <option>Control general</option>
+          <option>Cirugía de catarata</option>
+          <option>Cirugía láser (refractiva)</option>
+          <option>Glaucoma</option>
+          <option>Óptica (lentes)</option>
+          <option>Otro</option>
+        </select>
+        <textarea class="input" rows="3" placeholder="Mensaje adicional (opcional)"></textarea>
+        <button class="btn primary" type="submit">Solicitar cita</button>
+        <small class="muted">También puedes escribirnos a WhatsApp 986 986 745.</small>
+      </form>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <h2 class="center">Servicios</h2>
+      <p class="center muted">Evaluación integral de la visión, diagnóstico por imágenes de alta precisión y tratamientos quirúrgicos.</p>
+      <div class="grid-3">
+        <div class="card svc">
+          <div class="ico">👁️</div>
+          <div>
+            <h3>Consulta Oftalmológica</h3>
+            <p class="muted">Agudeza visual, refracción, presión intraocular y evaluación de fondo de ojo.</p>
+            <ul class="clean">
+              <li>Niños, adultos y adultos mayores</li>
+              <li>Control preventivo y seguimiento</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card svc">
+          <div class="ico">🖥️</div>
+          <div>
+            <h3>Diagnóstico Avanzado</h3>
+            <p class="muted">OCT, campimetría, topografía, retinografía y paquimetría.</p>
+            <ul class="clean">
+              <li>Detección temprana de glaucoma</li>
+              <li>Seguimiento de retina y córnea</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card svc">
+          <div class="ico">⚕️</div>
+          <div>
+            <h3>Cirugía Oftálmica</h3>
+            <p class="muted">Catarata, refractiva (láser), pterigión y otras.</p>
+            <ul class="clean">
+              <li>Segmento anterior</li>
+              <li>Recuperación y controles postoperatorios</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card svc">
+          <div class="ico">🕶️</div>
+          <div>
+            <h3>Óptica & Lentes</h3>
+            <p class="muted">Monturas y lentes con asesoría especializada.</p>
+            <ul class="clean">
+              <li>Monofocal, bifocal, progresivo</li>
+              <li>Filtros de luz azul y protección UV</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card svc">
+          <div class="ico">⏱️</div>
+          <div>
+            <h3>Emergencias Visuales</h3>
+            <p class="muted">Atención rápida ante dolor, traumatismos o infecciones severas.</p>
+          </div>
+        </div>
+        <div class="card svc">
+          <div class="ico">✅</div>
+          <div>
+            <h3>EPS & Seguros</h3>
+            <p class="muted">Aprovecha tu plan EPS para chequeos y cobertura de procedimientos según póliza.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" style="background:linear-gradient(180deg,#f8fefe,#ffffff)">
+    <div class="container">
+      <h2 class="center">Nuestro equipo</h2>
+      <p class="center muted">Especialistas en segmento anterior, cirugía refractiva y atención integral.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Dra. María Victoria Romero</h3>
+          <p class="muted">Especialista en segmento anterior y cirugía refractiva.</p>
+        </div>
+        <div class="card">
+          <h3>Equipo de Diagnóstico</h3>
+          <p class="muted">Tecnología moderna en OCT, campimetría y topografía para decisiones clínicas precisas.</p>
+        </div>
+        <div class="card">
+          <h3>Staff Quirúrgico</h3>
+          <p class="muted">Protocolos de seguridad, resultados predecibles y seguimiento postoperatorio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="opiniones">
+    <div class="container">
+      <h2 class="center">Lo que dicen nuestros pacientes</h2>
+      <div class="grid-3">
+        <div class="card"><p>“Excelente trato y tecnología moderna. Recuperé mi visión rápidamente.”</p><small class="muted">— Paciente verificado</small></div>
+        <div class="card"><p>“Agendar por WhatsApp fue rapidísimo. Recomendados al 100%.”</p><small class="muted">— Paciente verificado</small></div>
+        <div class="card"><p>“Muy buena explicación del diagnóstico y opciones de tratamiento.”</p><small class="muted">— Paciente verificado</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="container">
+      <h2 class="center">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Atienden con EPS o seguros?</summary>
+        <p>Sí. Contáctanos para verificar cobertura y requisitos según tu plan EPS/seguro.</p>
+      </details>
+      <details>
+        <summary>¿Cuál es el horario?</summary>
+        <p>Lunes a sábado de 9:00 a 19:00, previa cita.</p>
+      </details>
+      <details>
+        <summary>¿Dónde están ubicados?</summary>
+        <p>Av. América Norte 2120 (Urb. Primavera) y Av. Venezuela 155 (Urb. El Recreo), Trujillo.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- MAPA & CONTACTO -->
+  <section id="mapa" style="padding-top:0">
+    <div class="container">
+      <div class="card">
+        <h2 id="contacto" style="margin-top:0">Ubicación & Contacto</h2>
+        <p class="muted">Escríbenos por WhatsApp o llámanos para coordinar tu cita.</p>
+        <div class="grid-3">
+          <div class="card" style="border-color:#e0f4f5">
+            <h3>Sede Primavera</h3>
+            <p><strong>Av. América Norte 2120</strong><br>Urb. Primavera, Trujillo</p>
+            <a class="btn outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Am%C3%A9rica+Norte+2120,+Trujillo,+Per%C3%BA">Ver en Google Maps</a>
+          </div>
+          <div class="card" style="border-color:#e0f4f5">
+            <h3>Sede El Recreo</h3>
+            <p><strong>Av. Venezuela 155</strong><br>Urb. El Recreo, Trujillo</p>
+            <a class="btn outline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Av.+Venezuela+155,+Trujillo,+Per%C3%BA">Ver en Google Maps</a>
+          </div>
+          <div class="card" style="border-color:#e0f4f5">
+            <h3>Contacto</h3>
+            <p>WhatsApp: <a href="https://wa.me/51986986745" target="_blank" rel="noopener">986 986 745</a><br>
+               Teléfono: (044) 224444<br>
+               Horario: L–S 9:00–19:00
+            </p>
+            <a class="btn primary" href="#agendar">Agendar ahora</a>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:grid;gap:12px">
+          <iframe class="map" loading="lazy" allowfullscreen
+                  src="https://www.google.com/maps?q=Av.+Am%C3%A9rica+Norte+2120,+Trujillo,+Per%C3%BA&output=embed"></iframe>
+          <iframe class="map" loading="lazy" allowfullscreen
+                  src="https://www.google.com/maps?q=Av.+Venezuela+155,+Trujillo,+Per%C3%BA&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container ft">
+    <div>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <strong>Oftalmovisión</strong><br>
+          <small>Clínica de Ojos · Trujillo, Perú</small>
+        </div>
+      </div>
+      <p class="muted" style="color:#bfeff1">Cuidamos tu salud visual con tecnología moderna y un equipo especializado.</p>
+    </div>
+    <div>
+      <strong>Enlaces</strong>
+      <ul class="clean">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <strong>Redes</strong>
+      <ul class="clean">
+        <li><a target="_blank" rel="noopener" href="https://www.instagram.com/oftalmovision.pe/">Instagram</a></li>
+        <li><a target="_blank" rel="noopener" href="https://www.facebook.com/clinicaoftalmovisiontrujillo/">Facebook</a></li>
+        <li><a target="_blank" rel="noopener" href="https://www.youtube.com/c/OftalmovisionTrujillo/videos">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container" style="border-top:1px solid #0c4446;padding:12px 0;color:#a7e7ea">
+    <small>© <span id="y"></span> Oftalmovisión. Todos los derechos reservados.</small>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating -->
+<div class="fab">
+  <a href="https://wa.me/51986986745" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <span>💬 WhatsApp</span> <small>986 986 745</small>
+  </a>
+</div>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
